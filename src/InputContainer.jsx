@@ -11,7 +11,8 @@ export default function InputContainer() {
           placeholder="DD"
           min="1"
           max="31"
-          className="border border-gray-500/30 p-3 rounded-md text-black font-extrabold w-24"
+          className="border border-gray-500/30 p-3 rounded-md text-black font-extrabold w-24
+          hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500"
         />
       </div>
       <div>
@@ -24,7 +25,8 @@ export default function InputContainer() {
           placeholder="MM"
           min="1"
           max="12"
-          className="border border-gray-500/30 p-3 rounded-md text-black font-extrabold w-24"
+          className="border border-gray-500/30 p-3 rounded-md text-black font-extrabold w-24
+          hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500"
         />
       </div>
       <div>
@@ -37,7 +39,8 @@ export default function InputContainer() {
           placeholder="YYYY"
           min="0"
           max="2026"
-          className="border border-gray-500/30 p-3 rounded-md text-black font-extrabold w-24"
+          className="border border-gray-500/30 p-3 rounded-md text-black font-extrabold w-24
+          hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500"
         />
       </div>
     </div>
