@@ -7,7 +7,14 @@ export default function InputContainer() {
     <div className="flex items-center justify-start gap-8">
       <div>
         <p
-          className={`uppercase text-sm font-bold ${isSubmit && input.dayInput === "" ? "text-red-400" : "text-gray-500"} tracking-wide mb-1.5`}
+          className={`uppercase text-sm font-bold ${
+            (isSubmit && input.dayInput === "") ||
+            (isSubmit &&
+              input.dayInput !== "" &&
+              (Number(input.dayInput) < 1 || Number(input.dayInput) > 31))
+              ? "text-red-400"
+              : "text-gray-500"
+          } tracking-wide mb-1.5`}
         >
           Day
         </p>
@@ -22,18 +29,39 @@ export default function InputContainer() {
           placeholder="DD"
           min="1"
           max="31"
-          className={`border ${isSubmit && input.dayInput === "" ? "border-red-400" : "border-gray-500/30"} p-3 rounded-md text-black font-extrabold w-24
+          className={`border ${
+            (isSubmit && input.dayInput === "") ||
+            (isSubmit &&
+              input.dayInput !== "" &&
+              (Number(input.dayInput) < 1 || Number(input.dayInput) > 31))
+              ? "border-red-400"
+              : "border-gray-500/30"
+          } p-3 rounded-md text-black font-extrabold w-24
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.dayInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2">
+          <p className="text-[10px] text-red-400 mt-2 italic">
             This field is required
           </p>
         )}
+        {isSubmit &&
+          input.dayInput !== "" &&
+          (Number(input.dayInput) < 1 || Number(input.dayInput) > 31) && (
+            <p className="text-[10px] text-red-400 mt-2 italic">
+              Must be a valid day
+            </p>
+          )}
       </div>
       <div>
         <p
-          className={`uppercase text-sm font-bold ${isSubmit && input.monthInput === "" ? "text-red-400" : "text-gray-500"} tracking-wide mb-1.5`}
+          className={`uppercase text-sm font-bold ${
+            (isSubmit && input.monthInput === "") ||
+            (isSubmit &&
+              input.monthInput !== "" &&
+              (input.monthInput < 1 || input.monthInput > 12))
+              ? "text-red-400"
+              : "text-gray-500"
+          } tracking-wide mb-1.5`}
         >
           Month
         </p>
@@ -48,18 +76,39 @@ export default function InputContainer() {
           placeholder="MM"
           min="1"
           max="12"
-          className={`border ${isSubmit && input.monthInput === "" ? "border-red-400" : "border-gray-500/30"} p-3 rounded-md text-black font-extrabold w-24
+          className={`border ${
+            (isSubmit && input.monthInput === "") ||
+            (isSubmit &&
+              input.monthInput !== "" &&
+              (input.monthInput < 1 || input.monthInput > 12))
+              ? "border-red-400"
+              : "border-gray-500/30"
+          } p-3 rounded-md text-black font-extrabold w-24
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
-        {isSubmit && input.dayInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2">
+        {isSubmit && input.monthInput === "" && (
+          <p className="text-[10px] text-red-400 mt-2 italic">
             This field is required
           </p>
         )}
+        {isSubmit &&
+          input.monthInput !== "" &&
+          (input.monthInput < 1 || input.monthInput > 12) && (
+            <p className="text-[10px] text-red-400 mt-2 italic">
+              Must be a valid month
+            </p>
+          )}
       </div>
       <div>
         <p
-          className={`uppercase text-sm font-bold ${isSubmit && input.yearInput === "" ? "text-red-400" : "text-gray-500"} tracking-wide mb-1.5`}
+          className={`uppercase text-sm font-bold ${
+            (isSubmit && input.yearInput === "") ||
+            (isSubmit &&
+              input.yearInput !== "" &&
+              (input.yearInput < 0 || input.yearInput > 2026))
+              ? "text-red-400"
+              : "text-gray-500"
+          } tracking-wide mb-1.5`}
         >
           Year
         </p>
@@ -74,14 +123,28 @@ export default function InputContainer() {
           placeholder="YYYY"
           min="0"
           max="2026"
-          className={`border ${isSubmit && input.yearInput === "" ? "border-red-400" : "border-gray-500/30"} p-3 rounded-md text-black font-extrabold w-24
+          className={`border ${
+            (isSubmit && input.yearInput === "") ||
+            (isSubmit &&
+              input.yearInput !== "" &&
+              (input.yearInput < 0 || input.yearInput > 2026))
+              ? "border-red-400"
+              : "border-gray-500/30"
+          } p-3 rounded-md text-black font-extrabold w-24
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
-        {isSubmit && input.dayInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2">
+        {isSubmit && input.yearInput === "" && (
+          <p className="text-[10px] text-red-400 mt-2 italic">
             This field is required
           </p>
         )}
+        {isSubmit &&
+          input.yearInput !== "" &&
+          (input.yearInput < 0 || input.yearInput > 2026) && (
+            <p className="text-[10px] text-red-400 mt-2 italic">
+              Must be a valid year
+            </p>
+          )}
       </div>
     </div>
   );
