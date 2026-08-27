@@ -49,7 +49,7 @@ export default function InputContainer() {
                 )))
               ? "border-red-400"
               : "border-gray-500/30"
-          } p-3 rounded-md text-black font-extrabold w-28
+          } p-3 rounded-md text-black font-extrabold w-28 max-[500px]:w-20
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.dayInput === "" && (
@@ -113,7 +113,7 @@ export default function InputContainer() {
               !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "border-red-400"
               : "border-gray-500/30"
-          } p-3 rounded-md text-black font-extrabold w-28
+          } p-3 rounded-md text-black font-extrabold w-28  max-[500px]:w-20
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.monthInput === "" && (
@@ -173,7 +173,7 @@ export default function InputContainer() {
               !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "border-red-400"
               : "border-gray-500/30"
-          } p-3 rounded-md text-black font-extrabold w-28
+          } p-3 rounded-md text-black font-extrabold w-28  max-[500px]:w-20
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.yearInput === "" && (
