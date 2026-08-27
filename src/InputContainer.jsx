@@ -1,17 +1,35 @@
 import { useContext } from "react";
 import { FormContext } from "./App";
 
+const isValidDate = (date, month, year) => {
+  const d = Number(date);
+  const m = Number(month);
+  const y = Number(year);
+  const dateObj = new Date(y, m - 1, d);
+  return (
+    dateObj.getFullYear() === y &&
+    dateObj.getMonth() === m - 1 &&
+    dateObj.getDate() === d
+  );
+};
+
 export default function InputContainer() {
   const { input, setInput, isSubmit } = useContext(FormContext);
   return (
-    <div className="flex items-center justify-start gap-8">
+    <div className="flex items-center justify-start gap-8 transition-all">
       <div>
         <p
           className={`uppercase text-sm font-bold ${
             (isSubmit && input.dayInput === "") ||
             (isSubmit &&
               input.dayInput !== "" &&
-              (Number(input.dayInput) < 1 || Number(input.dayInput) > 31))
+              (Number(input.dayInput) < 1 ||
+                Number(input.dayInput) > 31 ||
+                !isValidDate(
+                  input.dayInput,
+                  input.monthInput,
+                  input.yearInput,
+                )))
               ? "text-red-400"
               : "text-gray-500"
           } tracking-wide mb-1.5`}
@@ -33,20 +51,32 @@ export default function InputContainer() {
             (isSubmit && input.dayInput === "") ||
             (isSubmit &&
               input.dayInput !== "" &&
-              (Number(input.dayInput) < 1 || Number(input.dayInput) > 31))
+              (Number(input.dayInput) < 1 ||
+                Number(input.dayInput) > 31 ||
+                !isValidDate(
+                  input.dayInput,
+                  input.monthInput,
+                  input.yearInput,
+                )))
               ? "border-red-400"
               : "border-gray-500/30"
           } p-3 rounded-md text-black font-extrabold w-24
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.dayInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2 italic">
+          <p className="text-[10px] text-red-400 mt-2 italic font-thin">
             This field is required
           </p>
         )}
         {isSubmit &&
           input.dayInput !== "" &&
-          (Number(input.dayInput) < 1 || Number(input.dayInput) > 31) && (
+          (Number(input.dayInput) < 1 ||
+            Number(input.dayInput) > 31 ||
+            !isValidDate(
+              input.dayInput,
+              input.monthInput,
+              input.yearInput,
+            )) && (
             <p className="text-[10px] text-red-400 mt-2 italic">
               Must be a valid day
             </p>
@@ -58,7 +88,12 @@ export default function InputContainer() {
             (isSubmit && input.monthInput === "") ||
             (isSubmit &&
               input.monthInput !== "" &&
-              (input.monthInput < 1 || input.monthInput > 12))
+              (input.monthInput < 1 || input.monthInput > 12)) ||
+            (isSubmit &&
+              input.dayInput !== "" &&
+              input.monthInput !== "" &&
+              input.yearInput !== "" &&
+              !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "text-red-400"
               : "text-gray-500"
           } tracking-wide mb-1.5`}
@@ -80,7 +115,12 @@ export default function InputContainer() {
             (isSubmit && input.monthInput === "") ||
             (isSubmit &&
               input.monthInput !== "" &&
-              (input.monthInput < 1 || input.monthInput > 12))
+              (input.monthInput < 1 || input.monthInput > 12)) ||
+            (isSubmit &&
+              input.dayInput !== "" &&
+              input.monthInput !== "" &&
+              input.yearInput !== "" &&
+              !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "border-red-400"
               : "border-gray-500/30"
           } p-3 rounded-md text-black font-extrabold w-24
@@ -105,7 +145,13 @@ export default function InputContainer() {
             (isSubmit && input.yearInput === "") ||
             (isSubmit &&
               input.yearInput !== "" &&
-              (input.yearInput < 0 || input.yearInput > 2026))
+              (Number(input.yearInput) <= 0 ||
+                Number(input.yearInput) > 2026)) ||
+            (isSubmit &&
+              input.dayInput !== "" &&
+              input.monthInput !== "" &&
+              input.yearInput !== "" &&
+              !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "text-red-400"
               : "text-gray-500"
           } tracking-wide mb-1.5`}
@@ -127,7 +173,13 @@ export default function InputContainer() {
             (isSubmit && input.yearInput === "") ||
             (isSubmit &&
               input.yearInput !== "" &&
-              (input.yearInput < 0 || input.yearInput > 2026))
+              (Number(input.yearInput) <= 0 ||
+                Number(input.yearInput) > 2026)) ||
+            (isSubmit &&
+              input.dayInput !== "" &&
+              input.monthInput !== "" &&
+              input.yearInput !== "" &&
+              !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "border-red-400"
               : "border-gray-500/30"
           } p-3 rounded-md text-black font-extrabold w-24
@@ -140,7 +192,7 @@ export default function InputContainer() {
         )}
         {isSubmit &&
           input.yearInput !== "" &&
-          (input.yearInput < 0 || input.yearInput > 2026) && (
+          (Number(input.yearInput) <= 0 || Number(input.yearInput) > 2026) && (
             <p className="text-[10px] text-red-400 mt-2 italic">
               Must be a valid year
             </p>
