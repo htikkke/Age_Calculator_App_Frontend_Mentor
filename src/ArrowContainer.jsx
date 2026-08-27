@@ -11,7 +11,7 @@ export default function ArrowContainer() {
         className="absolute right-0 p-4 rounded-full flex items-center justify-center cursor-pointer bg-purple-500 max-[500px]:right-35 max-[500px]:w-15
       hover:bg-black"
       >
-        <img src="/images/icon-arrow.svg" />
+        <img src="images/icon-arrow.svg" />
       </button>
     </div>
   );
