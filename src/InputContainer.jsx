@@ -1,20 +1,8 @@
 import { useContext } from "react";
 import { FormContext } from "./App";
 
-const isValidDate = (date, month, year) => {
-  const d = Number(date);
-  const m = Number(month);
-  const y = Number(year);
-  const dateObj = new Date(y, m - 1, d);
-  return (
-    dateObj.getFullYear() === y &&
-    dateObj.getMonth() === m - 1 &&
-    dateObj.getDate() === d
-  );
-};
-
 export default function InputContainer() {
-  const { input, setInput, isSubmit } = useContext(FormContext);
+  const { input, setInput, isSubmit, isValidDate } = useContext(FormContext);
   return (
     <div className="flex items-center justify-start gap-8 transition-all pb-6">
       {/* Day-Input */}
