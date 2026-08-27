@@ -16,8 +16,9 @@ const isValidDate = (date, month, year) => {
 export default function InputContainer() {
   const { input, setInput, isSubmit } = useContext(FormContext);
   return (
-    <div className="flex items-center justify-start gap-8 transition-all">
-      <div>
+    <div className="flex items-center justify-start gap-8 transition-all pb-6">
+      {/* Day-Input */}
+      <div className="relative">
         <p
           className={`uppercase text-sm font-bold ${
             (isSubmit && input.dayInput === "") ||
@@ -60,11 +61,11 @@ export default function InputContainer() {
                 )))
               ? "border-red-400"
               : "border-gray-500/30"
-          } p-3 rounded-md text-black font-extrabold w-24
+          } p-3 rounded-md text-black font-extrabold w-28
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.dayInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2 italic font-thin">
+          <p className="absolute left-0 text-[10px] text-red-400 mt-2 italic font-thin">
             This field is required
           </p>
         )}
@@ -77,12 +78,13 @@ export default function InputContainer() {
               input.monthInput,
               input.yearInput,
             )) && (
-            <p className="text-[10px] text-red-400 mt-2 italic">
+            <p className="absolute left-0 text-[10px] text-red-400 mt-2 italic">
               Must be a valid day
             </p>
           )}
       </div>
-      <div>
+      {/* Month-Input */}
+      <div className="relative">
         <p
           className={`uppercase text-sm font-bold ${
             (isSubmit && input.monthInput === "") ||
@@ -123,23 +125,24 @@ export default function InputContainer() {
               !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "border-red-400"
               : "border-gray-500/30"
-          } p-3 rounded-md text-black font-extrabold w-24
+          } p-3 rounded-md text-black font-extrabold w-28
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.monthInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2 italic">
+          <p className="absolute left-0 text-[10px] text-red-400 mt-2 italic">
             This field is required
           </p>
         )}
         {isSubmit &&
           input.monthInput !== "" &&
           (input.monthInput < 1 || input.monthInput > 12) && (
-            <p className="text-[10px] text-red-400 mt-2 italic">
+            <p className="absolute left-0 text-[10px] text-red-400 mt-2 italic">
               Must be a valid month
             </p>
           )}
       </div>
-      <div>
+      {/* Year-Input */}
+      <div className="relative">
         <p
           className={`uppercase text-sm font-bold ${
             (isSubmit && input.yearInput === "") ||
@@ -182,18 +185,18 @@ export default function InputContainer() {
               !isValidDate(input.dayInput, input.monthInput, input.yearInput))
               ? "border-red-400"
               : "border-gray-500/30"
-          } p-3 rounded-md text-black font-extrabold w-24
+          } p-3 rounded-md text-black font-extrabold w-28
           hover:border-purple-500 cursor-pointer focus:border-purple-500 outline-none caret-purple-500`}
         />
         {isSubmit && input.yearInput === "" && (
-          <p className="text-[10px] text-red-400 mt-2 italic">
+          <p className="absolute left-0 text-[10px] text-red-400 mt-2 italic">
             This field is required
           </p>
         )}
         {isSubmit &&
           input.yearInput !== "" &&
           (Number(input.yearInput) <= 0 || Number(input.yearInput) > 2026) && (
-            <p className="text-[10px] text-red-400 mt-2 italic">
+            <p className="absolute left-0 text-[10px] text-red-400 mt-2 italic">
               Must be a valid year
             </p>
           )}
